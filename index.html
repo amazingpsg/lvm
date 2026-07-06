@@ -808,6 +808,12 @@
       .table-container {
         box-shadow: none;
         border-radius: 0;
+        overflow-x: visible;
+      }
+
+      table {
+        min-width: auto !important;
+        width: 100% !important;
       }
 
       table, thead, tbody, th, td, tr {
@@ -819,7 +825,7 @@
       }
 
       tr {
-        margin-bottom: 20px;
+        margin-bottom: 24px;
         border: 1px solid var(--gray-color);
         border-radius: 16px;
         padding: 20px;
@@ -832,13 +838,10 @@
       }
 
       td {
-        text-align: right;
-        padding: 12px 0;
+        text-align: left;
+        padding: 10px 0;
         border-bottom: 1px solid var(--gray-color);
-        position: relative;
-        display: flex;
-        justify-content: flex-end;
-        align-items: flex-start;
+        display: block;
         font-size: 0.9rem;
       }
 
@@ -847,28 +850,26 @@
         background-color: transparent;
       }
 
-      /* 각 셀의 왼쪽에 라벨 매핑 */
+      /* 각 셀의 왼쪽에 라벨 매핑 대신, 위아래 적층하여 좁은 너비에서 가독성 확보 */
       td::before {
         content: attr(data-label);
-        position: absolute;
-        left: 0;
-        top: 12px;
-        width: 40%;
-        text-align: left;
+        display: block;
         font-weight: 700;
         color: var(--secondary-color);
-        font-size: 0.85rem;
+        font-size: 0.8rem;
+        margin-bottom: 4px;
+        text-transform: uppercase;
       }
 
       .td-category, .td-detail, .td-example {
-        width: 100%;
-        padding-left: 42%; /* 라벨 영역 확보 */
+        width: 100% !important;
+        padding-left: 0 !important; /* 좌측 강제 여백 제거 */
         box-sizing: border-box;
       }
 
       .td-example {
         background-color: transparent;
-        text-align: right;
+        text-align: left;
         color: hsl(220, 20%, 45%);
       }
     }
@@ -1005,7 +1006,7 @@
               <span class="case-badge">디지털 정신 건강의 보완</span>
             </div>
             <p class="case-story">
-              의대생이었던 샘 자이아가 캐릭터 AI 플랫폼에 심리치료사를 모방하여 개설한 'Psychologist' 챗봇은 폭발적인 인기를 끌며 2억 건 이상의 대화를 소화했습니다. 시간당 150~200달러에 달하는 고가의 상담 치료비와 대기 시간을 감당할 길이 없던 글로벌 청년들이 한밤중에도 즉각 응답하고 선입견 없이 들어주는 AI에게 대대적인 감정 분출(Trauma Dumping)을 행했기 때문입니다.
+              의대생이었던 샘 자이아가 캐릭터 AI 플랫폼에 심리치료사를 모방하여 개설한 'Psychologist' 챗봇은 폭발적인 인기를 끌며 2억 건 이상의 대화를 소화했습니다. 시간당 150~200달러에 달하는 고가의 상담 치료비 and 대기 시간을 감당할 길이 없던 글로벌 청년들이 한밤중에도 즉각 응답하고 선입견 없이 들어주는 AI에게 대대적인 감정 분출(Trauma Dumping)을 행했기 때문입니다.
             </p>
             <div class="case-takeaway">
               <strong>핵심 시사점:</strong>
